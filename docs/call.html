@@ -14,7 +14,8 @@ body{margin:0;color:var(--text);background:var(--bg);font:500 16px/1.5 "Helvetic
 h1,h2,p,ol,fieldset{margin:0;padding:0}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-.page{display:grid;grid-template-columns:1fr minmax(400px,460px);min-height:100vh}
+.page{display:grid;grid-template-columns:1fr;min-height:100vh}
+.page.open{grid-template-columns:1fr minmax(400px,460px)}
 
 .stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 32px 24px;background:radial-gradient(56% 46% at 50% 44%,#143a86 0%,#0a1c4a 48%,rgba(4,8,23,0) 100%)}
 h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
@@ -32,7 +33,7 @@ bolna-widget{display:block;width:min(270px,34vh);height:min(270px,34vh)}
 #start{padding:0 30px 0 26px;background:#fff;color:#08102a;font-weight:600;font-size:17px}#start:hover{background:#dbe6ff}
 #end,#mute{width:60px}#end{background:#c4362f}#end:hover{background:#dd4840}
 #mute[aria-pressed=true]{background:#fff;color:#08102a}
-.legal{font-size:13px;color:#8f9dc4;max-width:62ch}
+#toggle{position:absolute;top:28px;right:28px;background:none;border:1px solid #33457c;border-radius:999px;padding:8px 16px;font-size:14px;color:var(--soft)}#toggle:hover{color:var(--text);border-color:#5870b5}
 
 .side{background:var(--panel);border-left:1px solid var(--line);padding:36px 32px}
 .who{border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -62,8 +63,8 @@ h2{font-size:15px;font-weight:500;color:var(--soft);margin-top:22px}
 #log b{display:block;font-size:13px;color:var(--soft);font-weight:500}
 nav{margin-top:22px;display:flex;gap:20px;font-size:14px}nav a{color:#9dbbff;text-underline-offset:3px}
 @media (max-width:920px){
-  .page{display:block}.stage{position:static;height:auto;min-height:min(88vh,760px);padding:24px 20px}
-  #label{font-size:29px;margin-top:26px}.legal{margin-top:20px}
+  .page,.page.open{display:block}.stage{position:static;height:auto;min-height:min(88vh,760px);padding:24px 20px}
+  #label{font-size:29px;margin-top:26px}#toggle{position:static;margin-top:18px}
   .side{border-left:0;border-top:1px solid var(--line);padding:26px 20px}
 }
 </style>
@@ -72,19 +73,19 @@ nav{margin-top:22px;display:flex;gap:20px;font-size:14px}nav a{color:#9dbbff;tex
 <div class="page">
   <header class="stage">
     <h1>IndiGo flight rebooking agent</h1>
-    <p class="intro">Your flight is cancelled. Asha, an AI agent, will help.</p>
+    <p class="intro">Student demo with sample bookings, not an IndiGo service</p>
+    <button id="toggle" type="button" aria-expanded="false" aria-controls="side">Test details</button>
     <div class="mid">
       <bolna-widget agent-id="1e060944-8e68-4a43-965d-87bc34e32251" public-key="pk_1fc5f47bc4e4d917dda0d5355cfe4417" variant="card" theme="dark" transcript="final" heading="Asha" color="#2563ff"></bolna-widget>
-      <div role="status"><p id="label">Ready when you are</p><p id="hint">Allow the microphone. Headphones and a quiet spot help.</p></div>
+      <div role="status"><p id="label">Talk to Asha</p><p id="hint">She can move you to another flight or refund you. Keep your PNR and last name ready.</p></div>
       <div class="controls">
         <button id="start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3ZM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><span>Start the call</span></button>
         <button id="end" type="button" aria-label="End the call" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <button id="mute" type="button" aria-label="Mute microphone" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3ZM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/><path id="slash" d="M4 4l16 16" hidden/></svg></button>
       </div>
     </div>
-    <p class="legal">Mesa School case study with mock data. Not affiliated with or endorsed by IndiGo. Do not share real personal details.</p>
   </header>
-  <main class="side">
+  <main class="side" id="side" hidden>
     <fieldset class="who">
       <legend>Choose who you are</legend>
       <label><input type="radio" name="p" value="sharma" checked><b>Sharma</b><span>Change flight</span></label>
@@ -128,14 +129,21 @@ show(document.querySelector("[name=p]:checked").value);
 function cue(text) {
   const i = text ? person.lines.map(l => l[2].test(text)).lastIndexOf(true) : -1;
   [...$("lines").children].forEach((li, n) => n === i ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current"));
-  if (i >= 0) $("hint").textContent = "Now say: “" + person.lines[i][1] + "”";
+  if (i >= 0 && !$("side").hidden) $("hint").textContent = "Now say: “" + person.lines[i][1] + "”";
 }
+
+$("toggle").onclick = () => {
+  const open = $("side").hidden;
+  $("side").hidden = !open; document.querySelector(".page").classList.toggle("open", open);
+  $("toggle").setAttribute("aria-expanded", open); $("toggle").textContent = open ? "Hide test details" : "Test details";
+  if (open && matchMedia("(max-width:920px)").matches) $("side").scrollIntoView({block: "start"});
+};
 
 // Text and controls follow the call button's own state, so they cannot disagree with it.
 const widget = document.querySelector("bolna-widget"), part = c => widget.shadowRoot?.querySelector(c);
 const PHASES = {
-  idle: ["Ready when you are", "Allow the microphone. Headphones and a quiet spot help."],
-  connecting: ["Connecting", "This can take 30 seconds."],
+  idle: ["Talk to Asha", "She can move you to another flight or refund you. Keep your PNR and last name ready."],
+  connecting: ["Connecting", "Allow the microphone if asked. This can take 30 seconds."],
   active: ["You are talking to Asha", "Let her finish before you speak."],
   busy: ["All lines are busy", "Wait one minute, then try again.", "warn"],
   "mic-blocked": ["Your microphone is blocked", "Allow it in your browser settings, then try again.", "warn"],
@@ -146,7 +154,7 @@ let called = false;
 function setPhase(p) {
   let [label, hint, tone = ""] = PHASES[p] || PHASES.idle;
   if (p === "active") called = true;
-  if (p === "idle" && called) { label = "Call ended"; hint = "Call again, or choose another passenger."; }
+  if (p === "idle" && called) { label = "Call ended"; hint = "You can call again at any time."; }
   $("label").textContent = label; $("hint").textContent = hint; $("hint").dataset.tone = tone;
   const live = p === "active" || p === "connecting", moved = [$("start"), $("end"), $("mute")].includes(document.activeElement);
   $("start").hidden = live; $("end").hidden = !live; $("mute").hidden = p !== "active";
