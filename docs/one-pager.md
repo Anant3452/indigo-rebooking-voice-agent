@@ -1,5 +1,7 @@
 # One-page note: IndiGo flight rebooking agent
 
+**Files:** [Prompt](../agent/prompt.md) | [Tool JSON](../agent/tools) | [Agent config](../agent/config.json) | [Eval set](../tests/eval-set.md) | [Test log](../tests/test-log.md) | [Call the agent](https://anant3452.github.io/indigo-rebooking-voice-agent/call.html)
+
 **What it does.** Calls a passenger whose flight is cancelled, verifies PNR and last name, offers flights with free seats, then rebooks one or raises a full refund after a clear yes. Transfers to a human on request or after two failed verifications.
 
 **Latency (Bolna call logs).** Latest call (fce2d527, 4 turns with full timings): median 2.1 s, worst 3.0 s. The target is a median under 1.5 s and a worst under 3 s, so it is still too slow. An earlier call (6c048d2e, 2 turns) had 2.2 s and 5.8 s. Between them we cut the wait after the caller stops talking from 1 s to 0.5 s. These are small samples. Sandbox API replies took 0.15 to 0.33 s when called directly.
