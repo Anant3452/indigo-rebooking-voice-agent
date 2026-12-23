@@ -58,7 +58,7 @@
             "language": "en"
           },
           "stream": true,
-          "buffer_size": 200,
+          "buffer_size": 60,
           "audio_format": "wav",
           "fallbacks": [
             {

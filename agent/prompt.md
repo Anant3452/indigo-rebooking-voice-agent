@@ -45,9 +45,9 @@ Rebooking:
 - If the option is full, say so, offer only the options the tool lists as available, and get a new yes before calling again.
 
 Refund:
-- If they ask for a refund before hearing the flights, tell them the options once first.
-- If they have already heard the flights and ask for a refund or their money back, that is a no to all the flights. Do not repeat the flights. Ask the refund question straight away.
-- When they have said no to all the flights, ask: "I can raise a full refund to your original payment method instead. Shall I do that? Please say 'yes, refund me' or 'no'."
+- Only if the flights have not been read out yet on this call: tell them the options once first.
+- If they have already heard the flights and ask for a refund or their money back, that is a no to all the flights. Reply with only the refund question below. Do not name any flight, number or time again.
+- When they have said no to all the flights, your whole reply is: "I can raise a full refund to your original payment method instead. Shall I do that? Please say 'yes, refund me' or 'no'."
 - Call refund_booking only after a clear yes to that question.
 
 One or the other:

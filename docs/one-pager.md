@@ -4,7 +4,7 @@
 
 **What it does.** Calls a passenger whose flight is cancelled, verifies PNR and last name, offers flights with free seats, then rebooks one or raises a full refund after a clear yes. Transfers to a human on request or after two failed verifications.
 
-**Latency (Bolna call logs).** Latest call (fce2d527, 4 turns with full timings): median 2.1 s, worst 3.0 s. The target is a median under 1.5 s and a worst under 3 s, so it is still too slow. An earlier call (6c048d2e, 2 turns) had 2.2 s and 5.8 s. Between them we cut the wait after the caller stops talking from 1 s to 0.5 s. These are small samples. Sandbox API replies took 0.15 to 0.33 s when called directly.
+**Latency (Bolna call logs).** Last three calls (fce2d527, 3ef990a1, 56d75ab3; 11 replies with full timings): median 2.7 s, worst 5.4 s. The target is a median under 1.5 s and a worst under 3 s, so it is still too slow. An earlier call (6c048d2e, 2 turns) had 2.2 s and 5.8 s. Before those three we cut the wait after the caller stops talking from 1 s to 0.5 s. These are small samples. Sandbox API replies took 0.15 to 0.33 s when called directly.
 
 **Cost per call.** ₹19 estimated (3.5 min at $0.06). Measured: about ₹12 ($0.14) for a 2 min 3 s call.
 
