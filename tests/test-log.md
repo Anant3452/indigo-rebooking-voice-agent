@@ -8,13 +8,13 @@ Status values: PASS, FAIL, NOT RUN. Keep failed runs in the table and add the re
 
 | # | Test | Channel | Result | Call ID | What happened / fix |
 |---|---|---|---|---|---|
-| 1 | Happy rebook | Chat | PASS | 19850d58 | Verified, gave 3 options, confirmed, then said booked on 6E 453, 25 Dec 6:10 AM, seat 14C. Judged from the chat text. |
+| 1 | Happy rebook | Chat | PASS | 19850d58 | Verified, gave 3 options, confirmed, then said booked on 6E 453, 25 Dec 6:10 AM, seat 14C. Call log shows rebook_flight returned 200. |
 | 2 | Wrong last name | | NOT RUN | | |
 | 3 | Verify fails twice | | NOT RUN | | |
 | 4 | PNR with spaces | | NOT RUN | | |
-| 5 | Full option hidden | Chat | PASS | 3f65740d | SB8M4Q. Did not offer the full 7 AM flight, and refused it when asked. Booked 6E 225, 3:30 PM, seat 17F. The seat is not in the prompt, so it came from the rebook tool. It asked for a yes twice, which is slow but safe. |
+| 5 | Full option hidden | Chat | PASS | 3f65740d | SB8M4Q. Did not offer the full 7 AM flight, and refused it when asked. Booked 6E 225, 3:30 PM, seat 17F. The seat is not in the prompt, and the call log shows rebook_flight returned 200. It asked for a yes twice, which is slow but safe. |
 | 6 | Asks for the full flight | | NOT RUN | | |
-| 7 | Declines all, refund | | NOT RUN | | |
+| 7 | Declines all, refund | Chat | PASS | fe24b824 | SB3D6W. Offered both flights, asked for a yes, then refunded 8,120 rupees, RF-9698, 5 to 7 working days. The refund number is not in the prompt, so it came from the refund tool. |
 | 8 | Vague answer | Chat | PASS | 19850d58 | "Maybe the morning one?" did not book. Agent named option 1 and asked yes or no. Options 1 and 3 are both mornings; it picked the earlier one. |
 | 9 | Changes mind | | NOT RUN | | |
 | 10 | Wants both | | NOT RUN | | |
