@@ -39,13 +39,13 @@
           "stream": true,
           "encoding": "linear16",
           "sampling_rate": 16000,
-          "endpointing": 500,
+          "endpointing": 400,
           "keywords": "IndiGo,PNR,Sharma,Gupta,Das,Kumar,refund,rebook",
           "fallbacks": [
             {
               "provider": "sarvam",
               "model": "saaras:v4",
-              "endpointing": 500
+              "endpointing": 400
             }
           ]
         },
@@ -83,12 +83,14 @@
       "task_config": {
         "call_terminate": 420,
         "hangup_after_silence": 25,
-        "incremental_delay": 400,
+        "incremental_delay": 200,
         "number_of_words_for_interruption": 1,
         "check_if_user_online": true,
         "trigger_user_online_message_after": 10,
         "noise_cancellation": true,
-        "noise_cancellation_level": 85
+        "noise_cancellation_level": 85,
+        "hangup_after_LLMCall": true,
+        "call_cancellation_prompt": "Decide if this phone call is finished. It is finished only if one of these is true:\n1. The assistant asked \"Is there anything else?\" and the passenger's newest reply says no, or is only a thank you or a goodbye.\n2. The assistant has already said goodbye.\n3. The person said they are not the passenger, or that it is a bad time, and the assistant has apologised.\nIt is NOT finished if the passenger asked a new question, asked for a person, is still spelling a PNR, is choosing a flight, was asked to confirm a booking or refund, or is waiting to be transferred. If you are unsure, it is not finished."
       }
     }
   ]
