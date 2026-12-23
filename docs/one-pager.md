@@ -12,7 +12,7 @@
 
 **Buyer.** Head of customer support.
 
-**Tests.** API contract 13 of 13. Agent tests: 16 pass, 1 fail, 5 not yet run, out of 22. Details: [test-log.md](../tests/test-log.md).
+**Tests.** API contract 13 of 13. Agent tests: 17 pass, 1 fail, 4 not yet run, out of 22. Details: [test-log.md](../tests/test-log.md).
 
 **Known limits.**
 - The sandbox accepted two rebookings on the same PNR when called directly. Only the agent's rules prevent double actions. A production API needs an idempotency key and a booking-state check.
