@@ -1,6 +1,6 @@
 # One-page note: IndiGo flight rebooking agent
 
-**Files:** [Prompt](../agent/prompt.md) | [Tool JSON](../agent/tools) | [Agent config](../agent/config.json) | [Eval set](../tests/eval-set.md) | [Test log](../tests/test-log.md) | [Call the agent](https://anant3452.github.io/indigo-rebooking-voice-agent/call.html)
+**Files:** [Prompt](../agent/prompt.md) | [Tool JSON](../agent/tools) | [Agent config](../agent/config.json) | [Eval set](../tests/eval-set.md) | [Test log](../tests/test-log.md) | [Call the agent, with test script](https://anant3452.github.io/indigo-rebooking-voice-agent/call.html#test)
 
 **What it does.** Calls a passenger whose flight is cancelled, verifies PNR and last name, offers flights with free seats, then rebooks one or raises a full refund after a clear yes. Transfers to a human on request or after two failed verifications.
 
