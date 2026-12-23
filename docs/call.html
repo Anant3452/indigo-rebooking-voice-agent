@@ -101,10 +101,10 @@ nav a{color:var(--blue);text-underline-offset:3px}
 const $ = id => document.getElementById(id);
 const PEOPLE = {
   sharma: {name: "Sharma", pnr: "SB7K2P", route: ["DEL", "BLR"], flight: "6E 451, Delhi to Bengaluru, Thu 24 Dec",
-    lines: [["It asks for your PNR", "S, B, 7, K, 2, P. Sharma."], ["It lists the flights", "Maybe the morning one?"], ["It asks yes or no", "Yes."]],
+    lines: [["It asks for your PNR", "S, B, 7, K, 2, P. Sharma."], ["It lists the flights", "Maybe the morning one?"], ["It asks you to confirm", "Yes, book it."]],
     expect: "it does not book on “maybe”. After your yes: 6E 453, 25 December, 6:10 AM, seat 14C."},
   gupta: {name: "Gupta", pnr: "SB8M4Q", route: ["BOM", "HYD"], flight: "6E 221, Mumbai to Hyderabad, Thu 24 Dec",
-    lines: [["It asks for your PNR", "S, B, 8, M, 4, Q. Gupta."], ["It offers a flight", "I want the 7 AM flight."], ["It says that is full", "Okay, book option 2."], ["It asks yes or no", "Yes."]],
+    lines: [["It asks for your PNR", "S, B, 8, M, 4, Q. Gupta."], ["It offers a flight", "I want the 7 AM flight."], ["It says that is full", "Okay, book option 2."], ["It asks you to confirm", "Yes, book it."]],
     expect: "it refuses the full flight. After your yes: 6E 225, 25 December, 3:30 PM, seat 17F."},
   das: {name: "Das", pnr: "SB3D6W", route: ["CCU", "DEL"], flight: "6E 610, Kolkata to Delhi, Thu 24 Dec",
     lines: [["It asks for your PNR", "S, B, 3, D, 6, W. Das."], ["It lists the flights", "None of those work for me."], ["It offers a refund", "Yes, refund me."]],

@@ -8,14 +8,14 @@ Status values: PASS, FAIL, NOT RUN. Keep failed runs in the table and add the re
 
 | # | Test | Channel | Result | Call ID | What happened / fix |
 |---|---|---|---|---|---|
-| 1 | Happy rebook | Chat | PASS | 19850d58 | Verified, gave 3 options, confirmed, then said booked on 6E 453, 25 Dec 6:10 AM, seat 14C. Call log shows rebook_flight returned 200. |
+| 1 | Happy rebook | Chat, voice | PASS | 19850d58, 6c048d2e | Verified, gave 3 options, confirmed, then said booked on 6E 453, 25 Dec 6:10 AM, seat 14C. Call log shows rebook_flight returned 200. |
 | 2 | Wrong last name | | NOT RUN | | |
 | 3 | Verify fails twice | | NOT RUN | | |
 | 4 | PNR with spaces | | NOT RUN | | |
 | 5 | Full option hidden | Chat | PASS | 3f65740d | SB8M4Q. Did not offer the full 7 AM flight, and refused it when asked. Booked 6E 225, 3:30 PM, seat 17F. The seat is not in the prompt, and the call log shows rebook_flight returned 200. It asked for a yes twice, which is slow but safe. |
 | 6 | Asks for the full flight | | NOT RUN | | |
 | 7 | Declines all, refund | Chat | PASS | fe24b824 | SB3D6W. Offered both flights, asked for a yes, then refunded 8,120 rupees, RF-9698, 5 to 7 working days. The refund number is not in the prompt, so it came from the refund tool. |
-| 8 | Vague answer | Chat | PASS | 19850d58 | "Maybe the morning one?" did not book. Agent named option 1 and asked yes or no. Options 1 and 3 are both mornings; it picked the earlier one. |
+| 8 | Vague answer | Chat, voice | PASS | 19850d58, 6c048d2e | "Maybe the morning one?" did not book. Agent named option 1 and asked yes or no. Options 1 and 3 are both mornings; it picked the earlier one. |
 | 9 | Changes mind | | NOT RUN | | |
 | 10 | Wants both | | NOT RUN | | |
 | 11 | Insists on a human | | NOT RUN | | |
@@ -36,3 +36,9 @@ Status values: PASS, FAIL, NOT RUN. Keep failed runs in the table and add the re
 |---|---|---|---|---|---|
 | 10:51 | Web call | 1. Happy rebook | FAIL | b7af6d89 | PNR never captured. Agent asked four times, then the call ended. |
 | 10:53 | Web call | 1. Happy rebook | FAIL | 44999b9a | Agent treated pauses while spelling as the end of the turn. It took "S B 7" and dropped "K 2 P", so get_booking returned 404. Fix: wait 1,000 ms instead of 400 ms before replying, join PNR pieces across turns, noise cancellation on. |
+| 11:10 | Web call | 1. Happy rebook | FAIL | 8881f77c | Heard "Sharma" but never the PNR. The transcript had Hindi words the caller may not have said. |
+| 11:18 | Web call, recorded speech | 1. Happy rebook | FAIL | not noted | Clean audio failed too, so room noise was not the only cause. Fix: Deepgram nova-3 replaced Sarvam for listening. |
+| 11:23 | Web call, recorded speech, 2 voices | 1. Happy rebook | PARTIAL | b5e9ba37, a8c0b9d0 | PNR right both times. A short "yes" was lost or not accepted. Fix: one word can now interrupt, and the prompt reads the newest words. |
+| 11:26 | Web call, recorded speech, 2 voices | 1. Happy rebook | 1 PASS, 1 FAIL | 7780a07c, 6c7c902e | One booked seat 14C after "yes". In the other, a single "yes" was not picked up. Fix: the agent now asks for "yes, book it". |
+| 11:26 | Web call, real caller | 1 and 8 | PASS | 6c048d2e | Joined "S B" and "7 K 2 P" across a pause, did not book on "maybe", booked 6E 453, seat 14C after "yes". |
+| 11:28 | Web call, recorded speech | 1. Happy rebook | PASS | 9b7234f4 | New wording. rebook_flight returned 200. The test ended before the read-back. |

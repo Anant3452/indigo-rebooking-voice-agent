@@ -8,7 +8,7 @@ Case study for Mesa School, with mock API and data. Not affiliated with or endor
 ```mermaid
 flowchart LR
   P[Passenger<br/>phone or web call] <--> B[Bolna]
-  B --> STT[Speech to text<br/>Sarvam saaras:v4<br/>backup: Deepgram nova-3]
+  B --> STT[Speech to text<br/>Deepgram nova-3<br/>backup: Sarvam saaras:v4]
   STT --> LLM[LLM<br/>gpt-4.1-mini<br/>backup: Azure gpt-4.1-mini]
   LLM --> TTS[Text to speech<br/>Sarvam bulbul:v3<br/>backup: ElevenLabs]
   TTS --> B
@@ -35,7 +35,7 @@ Needs Python 3 only, no packages.
 
 ## Design choices
 - **Low temperature, small model:** short replies and predictable tool use matter more than creativity here.
-- **Sarvam speech:** built for Indian accents, with names and "PNR" as keywords.
+- **Deepgram for listening:** we started with Sarvam, but it missed or garbled spelled PNRs in three voice calls and sometimes returned Hindi words. Deepgram got the PNR right in every call after the switch. Sarvam is still the voice.
 - **The API validates PNRs, not the model:** models are poor at counting characters.
 - **Writes are never retried:** a failed rebooking or refund goes to a human, so nothing happens twice.
 - **A backup for each provider:** set through Bolna's `fallbacks`.

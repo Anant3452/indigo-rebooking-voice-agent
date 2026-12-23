@@ -33,8 +33,8 @@
           }
         },
         "transcriber": {
-          "provider": "sarvam",
-          "model": "saaras:v4",
+          "provider": "deepgram",
+          "model": "nova-3",
           "language": "en",
           "stream": true,
           "encoding": "linear16",
@@ -43,8 +43,8 @@
           "keywords": "IndiGo,PNR,Sharma,Gupta,Das,Kumar,refund,rebook",
           "fallbacks": [
             {
-              "provider": "deepgram",
-              "model": "nova-3",
+              "provider": "sarvam",
+              "model": "saaras:v4",
               "endpointing": 1000
             }
           ]
@@ -84,7 +84,7 @@
         "call_terminate": 420,
         "hangup_after_silence": 25,
         "incremental_delay": 400,
-        "number_of_words_for_interruption": 2,
+        "number_of_words_for_interruption": 1,
         "check_if_user_online": true,
         "trigger_user_online_message_after": 10,
         "noise_cancellation": true,
