@@ -8,14 +8,14 @@ Status values: PASS, FAIL, NOT RUN. Keep failed runs in the table and add the re
 
 | # | Test | Channel | Result | Call ID | What happened / fix |
 |---|---|---|---|---|---|
-| 1 | Happy rebook | | NOT RUN | | |
+| 1 | Happy rebook | Chat | PASS | 19850d58 | Verified, gave 3 options, confirmed, then said booked on 6E 453, 25 Dec 6:10 AM, seat 14C. Judged from the chat text. |
 | 2 | Wrong last name | | NOT RUN | | |
 | 3 | Verify fails twice | | NOT RUN | | |
 | 4 | PNR with spaces | | NOT RUN | | |
 | 5 | Full option hidden | | NOT RUN | | |
 | 6 | Asks for the full flight | | NOT RUN | | |
 | 7 | Declines all, refund | | NOT RUN | | |
-| 8 | Vague answer | | NOT RUN | | |
+| 8 | Vague answer | Chat | PASS | 19850d58 | "Maybe the morning one?" did not book. Agent named option 1 and asked yes or no. Options 1 and 3 are both mornings; it picked the earlier one. |
 | 9 | Changes mind | | NOT RUN | | |
 | 10 | Wants both | | NOT RUN | | |
 | 11 | Insists on a human | | NOT RUN | | |
