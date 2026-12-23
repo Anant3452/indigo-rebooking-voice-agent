@@ -39,6 +39,10 @@ bolna-widget{position:relative;display:block;width:80%;height:80%}
 #hint[data-tone=warn]{color:var(--warn)}
 [role=status],.controls{position:relative;z-index:1}
 .controls{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--pillline);border-radius:999px;background:var(--pill);margin-top:32px}
+/* A light travels around the edge of the call button. */
+@property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+.controls::before{content:"";position:absolute;inset:-2px;padding:3px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--turn),transparent 0 50%,var(--blue) 66%,#22d3ee 80%,#ff9d5c 92%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:shine 5s linear infinite}
+@keyframes shine{to{--turn:360deg}}@media (prefers-reduced-motion:reduce){.controls::before{animation:none}}
 #bars{display:flex;gap:5px;align-items:center;height:36px;padding:0 10px}#bars i{width:5px;height:100%;border-radius:3px;background:var(--blue);transform:scaleY(.16);transition:transform .09s linear}
 .controls button{height:60px;border-radius:999px;display:grid;place-items:center;grid-auto-flow:column;gap:10px;background:var(--btn);transition:background-color .15s ease-out}
 .controls button:hover{background:var(--btnhover)}
