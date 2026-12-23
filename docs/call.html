@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Call the flight rebooking agent</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231745c9'/%3E%3Cpath fill='%23fff' transform='translate(3 3) scale(.75)' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E">
 <meta name="description" content="Call an AI voice agent that rebooks or refunds a cancelled flight. Student case study with mock data.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <script>try{if(localStorage.theme==="light")document.documentElement.dataset.theme="light"}catch{}</script>
@@ -31,7 +32,8 @@ h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
 #globe.on{opacity:1}
 bolna-widget{position:relative;display:block;width:80%;height:80%}
 #label{font-size:36px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin-top:34px;text-wrap:balance}
-#hint{color:var(--soft);font-size:17px;margin-top:10px;max-width:42ch;min-height:52px;text-wrap:balance}
+#hint{color:var(--soft);font-size:17px;margin-top:10px;max-width:54ch;min-height:52px;white-space:pre-line;text-wrap:balance}
+#caption{max-width:60ch;height:104px;overflow:auto;margin:10px auto 0;font-size:17px;line-height:26px}
 #hint[data-tone=warn]{color:var(--warn)}
 [role=status],.controls{position:relative;z-index:1}
 .controls{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--pillline);border-radius:999px;background:var(--pill);margin-top:14px}
@@ -75,7 +77,7 @@ h2{font-size:15px;font-weight:500;color:var(--soft);margin-top:22px}
 nav{margin-top:22px;display:flex;gap:20px;font-size:14px}nav a{color:var(--link);text-underline-offset:3px}
 @media (max-width:920px){
   .page,.page.open{display:block}.stage{position:static;height:auto;min-height:min(88vh,760px);padding:24px 20px}
-  #label{font-size:29px;margin-top:26px}.top{position:static;margin-top:18px}
+  #label{font-size:29px;margin-top:26px}#caption{height:168px;font-size:16px;line-height:24px}.top{position:static;margin-top:18px}
   .side{border-left:0;border-top:1px solid var(--line);padding:26px 20px}
 }
 </style>
@@ -90,7 +92,9 @@ nav{margin-top:22px;display:flex;gap:20px;font-size:14px}nav a{color:var(--link)
     <div class="mid">
       <div class="orb"><canvas id="globe" aria-hidden="true"></canvas>
       <bolna-widget agent-id="1e060944-8e68-4a43-965d-87bc34e32251" public-key="pk_1fc5f47bc4e4d917dda0d5355cfe4417" variant="card" theme="dark" transcript="final" heading="Asha" color="#2563ff"></bolna-widget></div>
-      <div role="status"><p id="label">Talk to Asha</p><p id="hint">Tap the mic to change your flight or get a refund. Keep your PNR and last name ready.</p></div>
+      <div role="status"><p id="label">Talk to Asha</p><p id="hint">Tap the mic to change your flight or get a refund.
+Keep your PNR and last name ready.</p></div>
+      <p id="caption" tabindex="0" aria-label="What Asha is saying" hidden></p>
       <div class="controls">
         <button id="start" type="button" aria-label="Start the call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3ZM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg></button>
         <button id="end" type="button" aria-label="End the call" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -173,7 +177,7 @@ $("theme").onclick = async () => {
 // Text and controls follow the call button's own state, so they cannot disagree with it.
 const widget = document.querySelector("bolna-widget"), part = c => widget.shadowRoot?.querySelector(c);
 const PHASES = {
-  idle: ["Talk to Asha", "Tap the mic to change your flight or get a refund. Keep your PNR and last name ready."],
+  idle: ["Talk to Asha", "Tap the mic to change your flight or get a refund.\nKeep your PNR and last name ready."],
   connecting: ["Connecting", "Allow the microphone if asked. This can take 30 seconds."],
   active: ["You are talking to Asha", "Let her finish before you speak."],
   busy: ["All lines are busy", "Wait one minute, then try again.", "warn"],
@@ -193,7 +197,13 @@ function setPhase(p) {
   $("start").setAttribute("aria-label", called || tone ? "Call again" : "Start the call");
   if (moved) (live ? $("end") : $("start")).focus({preventScroll: true});
   if (!live) cue("");
+  if (p !== "active") showCaption("");
   showMute();
+}
+// On the customer view, Asha's latest words replace the hint. The test view already lists the conversation.
+function showCaption(text) {
+  const on = !!text && $("side").hidden;
+  $("caption").hidden = !on; $("hint").hidden = on; $("caption").textContent = text; $("caption").scrollTop = $("caption").scrollHeight;
 }
 function showMute() {
   const on = part(".mute")?.getAttribute("aria-pressed") === "true";
@@ -207,7 +217,7 @@ widget.addEventListener("transcript", () => {
   const all = widget.getTranscript(), last = all[all.length - 1];
   $("log").replaceChildren(...all.map(t => { const p = el("p", ""); p.append(el("b", t.role === "user" ? "You" : "Asha"), t.text); return p; }));
   $("talk").hidden = !all.length; $("log").scrollTop = $("log").scrollHeight;
-  if (last && last.role !== "user") cue(last.text);
+  if (last && last.role !== "user") { cue(last.text); showCaption(last.text); }
 });
 customElements.whenDefined("bolna-widget").then(() => {
   widget.shadowRoot.append(el("style", `
@@ -221,20 +231,20 @@ customElements.whenDefined("bolna-widget").then(() => {
     :host(:not([orb])) .mic{opacity:0}.main:hover .mic{filter:brightness(1.12)}button:focus-visible{outline:3px solid var(--focus);outline-offset:12px}
     @keyframes turn{to{rotate:360deg}}@media (prefers-reduced-motion:reduce){.mic::before{animation:none!important}.card .mic{transform:none}}`));
 });
-// The globe marks the five cities in the sample bookings. If it cannot load, the plain orb shows instead.
+// The globe sways around India and marks the five cities in the sample bookings. If it cannot load, the plain orb shows instead.
 import("https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm").then(({default: createGlobe}) => {
   if (!document.createElement("canvas").getContext("webgl")) throw 0;
   const canvas = $("globe"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  let phi = 3.0, globe;
+  let phase = 0, phi = 3.33, globe;
   const draw = () => {
     globe?.destroy();
     const light = root.dataset.theme === "light", size = canvas.offsetWidth, dpr = Math.min(devicePixelRatio || 1, 2);
     globe = createGlobe(canvas, {
-      devicePixelRatio: dpr, width: size * dpr, height: size * dpr, phi, theta: .3, dark: light ? 0 : 1, diffuse: light ? 1.4 : 1.2, mapSamples: 16000, mapBrightness: light ? 9 : 6,
-      baseColor: light ? [.62, .74, 1] : [.2, .34, .75], glowColor: light ? [.86, .91, 1] : [.05, .12, .34], markerColor: light ? [.09, .27, .79] : [.13, .9, .95],
-      markers: [[28.61, 77.21], [12.97, 77.59], [19.08, 72.88], [17.39, 78.49], [22.57, 88.36]].map(location => ({location, size: .05})),
+      devicePixelRatio: dpr, width: size * dpr, height: size * dpr, phi, theta: .3, dark: light ? 0 : 1, diffuse: light ? 1.4 : 1.2, mapSamples: 16000, mapBrightness: light ? 2.6 : 6,
+      baseColor: light ? [.5, .67, 1] : [.2, .34, .75], glowColor: light ? [.86, .91, 1] : [.05, .12, .34], markerColor: light ? [1, .36, .1] : [.13, .9, .95],
+      markers: [[28.61, 77.21], [12.97, 77.59], [19.08, 72.88], [17.39, 78.49], [22.57, 88.36]].map(location => ({location, size: light ? .07 : .06})),
       onRender: s => {
-        if (!still) { phi += widget.dataset.phase === "connecting" ? .02 : .003; canvas.style.transform = `scale(${1 + (parseFloat(widget.style.getPropertyValue("--bw-level")) || 0) * .12})`; }
+        if (!still) { phase += widget.dataset.phase === "connecting" ? .03 : .005; phi = 3.33 + Math.sin(phase) * .45; canvas.style.transform = `scale(${1 + (parseFloat(widget.style.getPropertyValue("--bw-level")) || 0) * .12})`; }
         s.phi = phi; s.width = s.height = canvas.offsetWidth * dpr;
       }
     });
