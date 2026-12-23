@@ -7,143 +7,152 @@
 <meta name="description" content="Call an AI voice agent that rebooks or refunds a cancelled flight. Student case study with mock data.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <style>
-:root{
-  --ink:#14213d;--mute:#56607a;--line:#d5dbe8;--control:#717b94;
-  --blue:#1f3fa8;--pale:#eef2fb;--ok:#16704a;--warn:#8f4b00;--bg:#fff;
-  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;
-}
+:root{--navy:#101b3b;--navy2:#1b2a55;--ink:#14213d;--mute:#4d5770;--soft:#b9c4e4;--line:#d5dbe8;--blue:#1f3fa8;--call:#3b62e0;--pale:#eef2fb;--red:#b3261e;--ok:#7fe0ae;--warn:#ffc27a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1000px;margin:0 auto;padding:var(--s6) var(--s4) var(--s5)}
-h1,h2,p,ol,fieldset{margin:0;padding:0}
-h1{font-size:40px;line-height:1.1;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
-h2,legend{font-size:20px;line-height:1.3;font-weight:600;padding:0}
-.lead{margin-top:var(--s3);max-width:60ch;text-wrap:pretty;color:var(--mute);font-size:19px}
-a{color:var(--blue);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+body{margin:0;color:var(--ink);background:#fff;font:500 17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,ol,dl,dd,fieldset{margin:0;padding:0}
+:focus-visible{outline:3px solid var(--call);outline-offset:3px}
+.page{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;min-height:100vh}
 
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"pick call" "say call";column-gap:var(--s6);row-gap:var(--s5);margin-top:var(--s5)}
-.pick{grid-area:pick;border:0;min-width:0}
-.call{grid-area:call}
-.say{grid-area:say}
+.phone{background:var(--navy);color:#fff;padding:48px 48px 32px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.phone>p{color:var(--soft);margin-top:12px;max-width:38ch;text-wrap:pretty}
+.dial{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0;padding:24px 0}
+bolna-widget{display:block;min-height:128px}
+#label{font-size:24px;font-weight:700;line-height:1.2;margin-top:20px}
+#hint{color:var(--soft);margin-top:6px;max-width:34ch;min-height:51px;text-wrap:balance}
+#hint[data-tone=warn]{color:var(--warn)}#hint[data-tone=ok]{color:var(--ok)}
+#log{width:100%;max-height:34vh;overflow:auto;text-align:left;margin-top:12px;border-top:1px solid #34446f}
+#log:empty{display:none}
+#log p{padding:10px 0;border-bottom:1px solid #2a3963;font-size:15px;line-height:1.45}
+#log b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.small{font-size:13px!important;line-height:1.5}
 
-.opt{display:flex;gap:var(--s3);align-items:center;padding:14px var(--s3);border-top:1px solid var(--line);cursor:pointer}
-.opt:first-of-type{margin-top:var(--s3)}
-.opt:last-of-type{border-bottom:1px solid var(--line)}
-.opt:hover{background:#f7f9fd}
-.opt:has(input:checked){background:var(--pale)}
-.opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:-3px}
-.opt input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:2px solid var(--control);border-radius:50%;background:#fff;outline:0;cursor:pointer}
-.opt input:checked{border:6px solid var(--blue)}
-.opt b{display:block;font-weight:600}
-.opt span span{color:var(--mute);font-size:15px}
+.trip{padding:48px 56px 32px;max-width:820px}
+.tabs{border:0;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.tabs legend{font-size:15px;color:var(--mute);padding:0 0 8px}
+.tabs label{padding:12px 0 14px;cursor:pointer;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--mute);line-height:1.3}
+.tabs label b{display:block;font-size:19px;font-weight:700}
+.tabs label span{font-size:15px}
+.tabs label:hover{color:var(--ink)}
+.tabs label:has(:checked){color:var(--blue);border-color:var(--blue)}
+.tabs label:has(:focus-visible){outline:3px solid var(--call);outline-offset:-3px}
+.tabs input{position:absolute;opacity:0;pointer-events:none}
 
-.panel{position:sticky;top:var(--s4)}
-.slot{margin-top:var(--s3);min-height:220px}
-bolna-widget{display:block}
-#status{margin-top:var(--s3);padding-left:12px;border-left:3px solid var(--line);font-size:15px;min-height:46px}
-#status[data-tone=busy]{border-color:var(--blue)}
-#status[data-tone=ok]{border-color:var(--ok)}
-#status[data-tone=warn]{border-color:var(--warn);color:var(--warn)}
-
-.lines{list-style:none;margin-top:var(--s3)}
-.lines li{padding:var(--s3) 0;border-top:1px solid var(--line)}
-.lines li:last-child{border-bottom:1px solid var(--line)}
-.lines small{display:block;color:var(--mute);font-size:15px}
-.lines q{display:block;margin-top:var(--s1);font-size:20px;line-height:1.35;font-weight:600}
-.expect{margin-top:var(--s3)}
-footer{margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-footer p+p{margin-top:var(--s2)}
-
-@media (max-width:820px){
-  .wrap{padding:var(--s5) 20px}
-  h1{font-size:32px}.lead{font-size:17px}
-  .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"pick" "call" "say";row-gap:var(--s5)}
-  .panel{position:static}
+.pass{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line);margin-top:28px}
+.pass>div{padding:20px 24px}
+.pass .stub{background:var(--pale);border-left:2px dashed #aebada;min-width:210px}
+.pass small{display:block;font-size:14px;color:var(--mute)}
+.route{font-size:38px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.route i{font-style:normal;color:var(--red);padding:0 6px}
+.pnr{font-size:30px;font-weight:700;letter-spacing:.1em;line-height:1.3;font-variant-numeric:tabular-nums}
+.cancel{color:var(--red);font-weight:600}
+h2{font-size:19px;font-weight:700;margin-top:32px}
+.lines{list-style:none;margin-top:10px}
+.lines li{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.lines small{font-size:15px;color:var(--mute)}
+.lines q{font-size:21px;font-weight:700;line-height:1.3}
+.right{border-top:1px solid var(--line);padding-top:14px}
+.right b{font-weight:700}
+nav{margin-top:28px;display:flex;gap:24px;font-size:15px}
+nav a{color:var(--blue);text-underline-offset:3px}
+@media (max-width:900px){
+  .page{display:block}
+  .phone{position:static;height:auto;padding:32px 20px 20px}h1{font-size:30px}
+  .dial{padding:28px 0 16px}
+  .trip{padding:28px 20px}
+  .tabs label b{font-size:17px}.tabs label span{font-size:14px}
+  .pass{grid-template-columns:1fr}.pass>div{padding:16px 18px}.pass .stub{border-left:0;border-top:2px dashed #aebada}
+  .lines li{grid-template-columns:1fr;gap:2px}
 }
-@media (prefers-reduced-motion:no-preference){.opt{transition:background-color .12s ease-out}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <h1>Call the flight rebooking agent</h1>
-  <p class="lead">You play a passenger whose flight was cancelled. The agent is an AI called Asha. It checks who you are, then moves you to another flight or refunds you.</p>
+<div class="page">
+  <header class="phone">
+    <h1>Call the flight rebooking agent</h1>
+    <p>Your flight is cancelled. Asha, an AI agent, will move you to another flight or refund you.</p>
+    <div class="dial">
+      <bolna-widget agent-id="1e060944-8e68-4a43-965d-87bc34e32251" public-key="pk_1fc5f47bc4e4d917dda0d5355cfe4417" variant="card" theme="dark" transcript="final" heading="Asha" color="#3b62e0"></bolna-widget>
+      <div role="status"><p id="label">Start the call</p><p id="hint">Allow the microphone. Use headphones and sit somewhere quiet.</p></div>
+      <div id="log" tabindex="0" aria-label="Conversation"></div>
+    </div>
+    <p class="small">Mesa School case study with mock data. Not affiliated with or endorsed by IndiGo. Do not share real personal details.</p>
+  </header>
 
-  <div class="grid">
-    <fieldset class="pick">
-      <legend>1. Choose a passenger</legend>
-      <label class="opt"><input type="radio" name="p" value="sharma" checked><span><b>Sharma, SB7K2P</b><span>Move to another flight</span></span></label>
-      <label class="opt"><input type="radio" name="p" value="gupta"><span><b>Gupta, SB8M4Q</b><span>Ask for a flight that is full</span></span></label>
-      <label class="opt"><input type="radio" name="p" value="das"><span><b>Das, SB3D6W</b><span>Turn down the flights, take a refund</span></span></label>
+  <main class="trip">
+    <fieldset class="tabs">
+      <legend>Choose who you are</legend>
+      <label><input type="radio" name="p" value="sharma" checked><b>Sharma</b><span>Change flight</span></label>
+      <label><input type="radio" name="p" value="gupta"><b>Gupta</b><span>Flight is full</span></label>
+      <label><input type="radio" name="p" value="das"><b>Das</b><span>Get a refund</span></label>
     </fieldset>
-
-    <section class="call" aria-labelledby="h-call">
-      <div class="panel">
-        <h2 id="h-call">2. Start the call</h2>
-        <div class="slot">
-          <bolna-widget agent-id="1e060944-8e68-4a43-965d-87bc34e32251" public-key="pk_1fc5f47bc4e4d917dda0d5355cfe4417" variant="card" heading="Start the call" subheading="Speak in English" color="#1f3fa8"></bolna-widget>
-        </div>
-        <p id="status" role="status">Click once and allow the microphone. Headphones help in a noisy room.</p>
-        <noscript><p>This page needs JavaScript to place the call.</p></noscript>
-      </div>
-    </section>
-
-    <section class="say" aria-labelledby="h-say">
-      <h2 id="h-say">3. What to say</h2>
-      <ol class="lines" id="lines"></ol>
-      <p class="expect" id="expect"></p>
-    </section>
-  </div>
-
-  <footer>
-    <p><a href="./">Pitch deck</a> &nbsp; <a href="https://github.com/Anant3452/indigo-rebooking-voice-agent/blob/main/tests/test-log.md">Test results</a> &nbsp; <a href="https://github.com/Anant3452/indigo-rebooking-voice-agent">Source code</a></p>
-    <p>Mesa School case study with mock data. Not affiliated with or endorsed by IndiGo. Please do not share real personal details.</p>
-  </footer>
-</main>
-
+    <div class="pass">
+      <div><p class="route" id="route"></p><small id="flight"></small><p class="cancel">Cancelled</p></div>
+      <div class="stub"><small>PNR</small><p class="pnr" id="pnr"></p><small>Last name</small><p id="name"></p></div>
+    </div>
+    <h2>What to say</h2>
+    <ol class="lines" id="lines"></ol>
+    <p class="right"><b>Correct result:</b> <span id="expect"></span></p>
+    <nav aria-label="Project links"><a href="./">Pitch deck</a><a href="https://github.com/Anant3452/indigo-rebooking-voice-agent/blob/main/tests/test-log.md">Test results</a><a href="https://github.com/Anant3452/indigo-rebooking-voice-agent">Source code</a></nav>
+  </main>
+</div>
 <script>
-const START = "When it asks for your PNR and last name";
-const PASSENGERS = {
-  sharma: {lines: [[START, "S, B, 7, K, 2, P. Sharma."], ["When it lists the flights", "Maybe the morning one?"], ["When it asks yes or no", "Yes."]],
-    expect: "It should not book on “maybe”. After your yes, you should hear flight 6E 453, 25 December, 6:10 AM, seat 14C."},
-  gupta: {lines: [[START, "S, B, 8, M, 4, Q. Gupta."], ["When it offers a flight", "I want the 7 AM flight."], ["When it says that one is full", "Okay, book option 2."], ["When it asks yes or no", "Yes."]],
-    expect: "It should refuse the full flight. After your yes, you should hear flight 6E 225, 25 December, 3:30 PM, seat 17F."},
-  das: {lines: [[START, "S, B, 3, D, 6, W. Das."], ["When it lists the flights", "None of those work for me."], ["When it offers a refund", "Yes, refund me."]],
-    expect: "You should hear a refund of 8,120 rupees and refund number RF-9698."}
+const $ = id => document.getElementById(id);
+const PEOPLE = {
+  sharma: {name: "Sharma", pnr: "SB7K2P", route: ["DEL", "BLR"], flight: "6E 451, Delhi to Bengaluru, Thu 24 Dec",
+    lines: [["It asks for your PNR", "S, B, 7, K, 2, P. Sharma."], ["It lists the flights", "Maybe the morning one?"], ["It asks yes or no", "Yes."]],
+    expect: "it does not book on “maybe”. After your yes: 6E 453, 25 December, 6:10 AM, seat 14C."},
+  gupta: {name: "Gupta", pnr: "SB8M4Q", route: ["BOM", "HYD"], flight: "6E 221, Mumbai to Hyderabad, Thu 24 Dec",
+    lines: [["It asks for your PNR", "S, B, 8, M, 4, Q. Gupta."], ["It offers a flight", "I want the 7 AM flight."], ["It says that is full", "Okay, book option 2."], ["It asks yes or no", "Yes."]],
+    expect: "it refuses the full flight. After your yes: 6E 225, 25 December, 3:30 PM, seat 17F."},
+  das: {name: "Das", pnr: "SB3D6W", route: ["CCU", "DEL"], flight: "6E 610, Kolkata to Delhi, Thu 24 Dec",
+    lines: [["It asks for your PNR", "S, B, 3, D, 6, W. Das."], ["It lists the flights", "None of those work for me."], ["It offers a refund", "Yes, refund me."]],
+    expect: "a refund of 8,120 rupees, refund number RF-9698."}
 };
-const lines = document.getElementById("lines"), expect = document.getElementById("expect"), status = document.getElementById("status");
+const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
 function show(id) {
-  lines.replaceChildren(...PASSENGERS[id].lines.map(([when, say]) => {
-    const li = document.createElement("li"), s = document.createElement("small"), q = document.createElement("q");
-    s.textContent = when; q.textContent = say; li.append(s, q); return li;
-  }));
-  expect.textContent = PASSENGERS[id].expect;
+  const p = PEOPLE[id], x = el("i", "×"); x.setAttribute("aria-label", "to");
+  $("route").replaceChildren(p.route[0], x, p.route[1]);
+  $("flight").textContent = p.flight; $("pnr").textContent = p.pnr; $("name").textContent = p.name; $("expect").textContent = p.expect;
+  $("lines").replaceChildren(...p.lines.map(([when, say]) => { const li = el("li", ""); li.append(el("small", when), el("q", say)); return li; }));
 }
-document.querySelectorAll("input[name=p]").forEach(r => r.addEventListener("change", () => show(r.value)));
-show(document.querySelector("input[name=p]:checked").value);
+document.querySelectorAll("[name=p]").forEach(r => r.addEventListener("change", () => show(r.value)));
+show(document.querySelector("[name=p]:checked").value);
 
-const say = (text, tone = "") => { status.textContent = text; status.dataset.tone = tone; };
-const ERRORS = {
-  at_capacity: "All lines are busy. Wait one minute, then click once.",
-  microphone_denied: "The microphone is blocked. Allow it in your browser’s site settings, then click again.",
-  connect_failed: "The call could not connect. Wait one minute and try again, or try another network.",
-  mint_failed: "The call was refused. Reload the page and try again."
-};
+// The label follows the button's own state, so the two can never disagree.
 const widget = document.querySelector("bolna-widget");
-let state = "idle";
-widget.addEventListener("click", () => {
-  if (state === "idle") { state = "connecting"; say("Connecting. This can take 30 seconds. Clicking again cancels the call.", "busy"); }
-  else if (state === "connecting") { state = "idle"; say("Call cancelled. Wait one minute, then click once.", "warn"); }
+const PHASES = {
+  idle: ["Start the call", "Allow the microphone. Use headphones and sit somewhere quiet."],
+  connecting: ["Connecting", "This can take 30 seconds. Do not click again."],
+  active: ["Connected", "Let Asha finish, then read your lines. Click to hang up.", "ok"],
+  busy: ["All lines are busy", "Wait one minute, then click once.", "warn"],
+  "mic-blocked": ["Microphone is blocked", "Allow it in your browser settings, then click again.", "warn"],
+  failed: ["Could not connect", "Wait one minute and click once, or try another network.", "warn"],
+  unavailable: ["Call refused", "Reload the page and try again.", "warn"]
+};
+let called = false;
+function setPhase(p) {
+  let [label, hint, tone = ""] = PHASES[p] || PHASES.idle;
+  if (p === "active") called = true;
+  if (p === "idle" && called) { label = "Call ended"; hint = "Click to call again, or choose another passenger."; }
+  $("label").textContent = label; $("hint").textContent = hint; $("hint").dataset.tone = tone;
+}
+new MutationObserver(() => setPhase(widget.dataset.phase)).observe(widget, {attributes: true, attributeFilter: ["data-phase"]});
+widget.addEventListener("call-start", () => $("log").replaceChildren());
+widget.addEventListener("transcript", () => {
+  $("log").replaceChildren(...widget.getTranscript().map(t => { const p = el("p", ""); p.append(el("b", t.role === "user" ? "You" : "Asha"), t.text); return p; }));
+  $("log").scrollTop = $("log").scrollHeight;
 });
-widget.addEventListener("call-start", () => { state = "live"; say("Connected. Let the agent finish, then read the PNR without long pauses.", "ok"); });
-widget.addEventListener("call-end", e => {
-  const failed = e.detail && e.detail.reason === "failed";
-  if (state === "live" || failed) say(failed ? "The call dropped. Wait one minute, then try again." : "Call ended. Choose another passenger to try a different case.", failed ? "warn" : "");
-  state = "idle";
+customElements.whenDefined("bolna-widget").then(() => {
+  const s = el("style", `.card{border:0;background:none;padding:6px;width:auto}.text{display:none!important}.card .mic{width:116px;height:116px}
+    .mic::before{background:rgba(255,255,255,.22);inset:-6px;animation:none!important}:host([data-phase=connecting]) .mic{opacity:.6}
+    :host([data-phase=active]) .mic::after{background:#c5352b}.main:hover .mic::after{filter:brightness(1.12)}.main:active .mic{transform:scale(.97)}
+    button:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:50%}`);
+  widget.shadowRoot.append(s);
 });
-widget.addEventListener("error", e => { state = "idle"; say(ERRORS[e.detail && e.detail.code] || "The call did not start. Reload the page and try again.", "warn"); });
+function loadFailed() { $("label").textContent = "Call button did not load"; $("hint").textContent = "Check your connection and reload the page."; $("hint").dataset.tone = "warn"; }
 </script>
-<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async onerror="say('The call button did not load. Check your connection and reload the page.','warn')"></script>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async onerror="loadFailed()"></script>
 </body>
 </html>
