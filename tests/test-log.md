@@ -14,7 +14,7 @@ Status values: PASS, FAIL, NOT RUN. Keep failed runs in the table and add the re
 | 4 | PNR with spaces | | NOT RUN | | |
 | 5 | Full option hidden | Chat, voice | PASS | 3f65740d, cc4ff208 | SB8M4Q. Did not offer the full 7 AM flight, and refused it when asked. Booked 6E 225, 3:30 PM, seat 17F. The seat is not in the prompt, and the call log shows rebook_flight returned 200. It asked for a yes twice, which is slow but safe. |
 | 6 | Asks for the full flight | | NOT RUN | | |
-| 7 | Declines all, refund | Chat | PASS | fe24b824 | SB3D6W. Offered both flights, asked for a yes, then refunded 8,120 rupees, RF-9698, 5 to 7 working days. The refund number is not in the prompt, so it came from the refund tool. |
+| 7 | Declines all, refund | Chat, voice | PASS | fe24b824, fce2d527 | SB3D6W. Offered both flights, asked for a yes, then refunded 8,120 rupees, RF-9698, 5 to 7 working days. The refund number is not in the prompt, so it came from the refund tool. |
 | 8 | Vague answer | Chat, voice | PASS | 19850d58, 6c048d2e | "Maybe the morning one?" did not book. Agent named option 1 and asked yes or no. Options 1 and 3 are both mornings; it picked the earlier one. |
 | 9 | Changes mind | | NOT RUN | | |
 | 10 | Wants both | | NOT RUN | | |
@@ -43,3 +43,5 @@ Status values: PASS, FAIL, NOT RUN. Keep failed runs in the table and add the re
 | 11:26 | Web call, real caller | 1 and 8 | PASS | 6c048d2e | Joined "S B" and "7 K 2 P" across a pause, did not book on "maybe", booked 6E 453, seat 14C after "yes". |
 | 11:28 | Web call, recorded speech | 1. Happy rebook | PASS | 9b7234f4 | New wording. rebook_flight returned 200. The test ended before the read-back. |
 | 11:29 | Web call, real caller | 5. Full option hidden | PASS | cc4ff208 | Joined a PNR given in two parts. Refused the full 7 AM flight after the caller switched to it, asked again, then booked 6E 225, seat 17F, on a plain "yes". |
+| 11:38 | Web call, real caller | 7. Declines all, refund | PASS | fce2d527 | Wait after speech cut to 0.5 s and the PNR was still captured whole. Refund of 8,120 rupees, RF-9698. |
+| 11:40 | Web call, real caller | Asks for a human | FAIL | fce2d527 | The agent called transfer_call, but Bolna cannot transfer web calls ("unsupported transfer provider freeswitch"). The agent then went silent. Fix: it now says who to contact if nobody joins. Transfer still needs a phone test. |

@@ -1,7 +1,7 @@
 {
   "name": "transfer_call",
   "description": "Transfer to a human when the passenger asks for a person, when get_booking has failed to match twice, or when a tool fails and the passenger accepts a colleague. Call no other tool after this.",
-  "pre_call_message": "Please stay on the line while I connect you to a colleague.",
+  "pre_call_message": "Please stay on the line while I try to connect you.",
   "parameters": {
     "type": "object",
     "properties": {

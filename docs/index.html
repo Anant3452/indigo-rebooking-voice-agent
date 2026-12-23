@@ -78,8 +78,8 @@ svg text{font-family:inherit;font-size:17px;fill:var(--ink)}
 <div class="cols c2"><div><table><tr><th>Check</th><th>Result</th></tr>
 <tr><td>API contract tests</td><td class="ok">13 of 13 pass</td></tr>
 <tr><td>Agent tests (22 in the eval set)</td><td class="ok">4 pass, 18 not yet run</td></tr>
-<tr><td>Reply delay, median</td><td>About 4 s on one real call, 2 turns. <span class="todo">Target 1.5 s</span></td></tr>
-<tr><td>Reply delay, worst</td><td>5.8 s on the same call. <span class="todo">Target 3 s</span></td></tr>
+<tr><td>Reply delay, median</td><td>2.1 s on the latest call, 4 turns. <span class="todo">Target 1.5 s</span></td></tr>
+<tr><td>Reply delay, worst</td><td>3.0 s on the latest call, 5.8 s before the fix. <span class="todo">Target 3 s</span></td></tr>
 <tr><td>Sandbox API reply</td><td>0.15 to 0.33 s, called directly</td></tr></table></div>
 <div class="box"><h3>What the 22 tests cover</h3><ul><li>Rebook, refund and changed minds</li><li>Wrong name, unknown PNR, two failures</li><li>Full flight, "maybe", wanting both</li><li>API error and slow reply</li><li>Prompt injection and fishing for data</li><li>Interruptions and a noisy room</li></ul></div></div>
 <p class="src">Test cases and every result, including failures, are in the project repository.</p><span class="n">7</span></section>

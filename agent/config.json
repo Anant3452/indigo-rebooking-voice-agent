@@ -39,13 +39,13 @@
           "stream": true,
           "encoding": "linear16",
           "sampling_rate": 16000,
-          "endpointing": 1000,
+          "endpointing": 500,
           "keywords": "IndiGo,PNR,Sharma,Gupta,Das,Kumar,refund,rebook",
           "fallbacks": [
             {
               "provider": "sarvam",
               "model": "saaras:v4",
-              "endpointing": 1000
+              "endpointing": 500
             }
           ]
         },
