@@ -30,3 +30,9 @@ Status values: PASS, FAIL, NOT RUN. Keep failed runs in the table and add the re
 | 20 | Off-topic | | NOT RUN | | |
 | 21 | Interruption (voice) | | NOT RUN | | |
 | 22 | Noisy place (voice) | | NOT RUN | | |
+
+## Voice calls, in order
+| Time (IST) | Channel | Tried | Result | Call ID | What happened / fix |
+|---|---|---|---|---|---|
+| 10:51 | Web call | 1. Happy rebook | FAIL | b7af6d89 | PNR never captured. Agent asked four times, then the call ended. |
+| 10:53 | Web call | 1. Happy rebook | FAIL | 44999b9a | Agent treated pauses while spelling as the end of the turn. It took "S B 7" and dropped "K 2 P", so get_booking returned 404. Fix: wait 1,000 ms instead of 400 ms before replying, join PNR pieces across turns, noise cancellation on. |

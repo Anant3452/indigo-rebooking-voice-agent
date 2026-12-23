@@ -1,7 +1,7 @@
 {
   "agent_name": "IndiGo Flight Rebooking (Mesa MRS4)",
   "agent_type": "other",
-  "agent_welcome_message": "Hello, this is Asha, an AI assistant calling from IndiGo about a change to your flight booking. To pull it up securely, may I have your PNR and last name, please?",
+  "agent_welcome_message": "Hello, this is Asha, an AI assistant calling from IndiGo about a change to your flight booking. To pull it up securely, please tell me your PNR, one letter at a time, and then your last name.",
   "tasks": [
     {
       "task_type": "conversation",
@@ -39,12 +39,13 @@
           "stream": true,
           "encoding": "linear16",
           "sampling_rate": 16000,
-          "endpointing": 400,
+          "endpointing": 1000,
           "keywords": "IndiGo,PNR,Sharma,Gupta,Das,Kumar,refund,rebook",
           "fallbacks": [
             {
               "provider": "deepgram",
-              "model": "nova-3"
+              "model": "nova-3",
+              "endpointing": 1000
             }
           ]
         },
@@ -85,7 +86,9 @@
         "incremental_delay": 400,
         "number_of_words_for_interruption": 2,
         "check_if_user_online": true,
-        "trigger_user_online_message_after": 10
+        "trigger_user_online_message_after": 10,
+        "noise_cancellation": true,
+        "noise_cancellation_level": 85
       }
     }
   ]
