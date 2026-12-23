@@ -7,153 +7,182 @@
 <meta name="description" content="Call an AI voice agent that rebooks or refunds a cancelled flight. Student case study with mock data.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <style>
-:root{--navy:#101b3b;--navy2:#1b2a55;--ink:#14213d;--mute:#4d5770;--soft:#b9c4e4;--line:#d5dbe8;--blue:#1f3fa8;--call:#3b62e0;--pale:#eef2fb;--red:#b3261e;--ok:#7fe0ae;--warn:#ffc27a}
+:root{--bg:#040817;--panel:#0a1229;--line:#1f2b50;--text:#f4f7ff;--soft:#a9b6d9;--blue:#5b8cff;--cyan:#22d3ee;--red:#ff6b6b;--ok:#6ee7b7;--warn:#ffc27a}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:#fff;font:500 17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,p,ol,dl,dd,fieldset{margin:0;padding:0}
-:focus-visible{outline:3px solid var(--call);outline-offset:3px}
-.page{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;min-height:100vh}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);background:var(--bg);font:500 16px/1.5 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,ol,fieldset{margin:0;padding:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.page{display:grid;grid-template-columns:1fr minmax(400px,460px);min-height:100vh}
 
-.phone{background:var(--navy);color:#fff;padding:48px 48px 32px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
-.phone>p{color:var(--soft);margin-top:12px;max-width:38ch;text-wrap:pretty}
-.dial{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0;padding:24px 0}
-bolna-widget{display:block;min-height:128px}
-#label{font-size:24px;font-weight:700;line-height:1.2;margin-top:20px}
-#hint{color:var(--soft);margin-top:6px;max-width:34ch;min-height:51px;text-wrap:balance}
-#hint[data-tone=warn]{color:var(--warn)}#hint[data-tone=ok]{color:var(--ok)}
-#log{width:100%;max-height:34vh;overflow:auto;text-align:left;margin-top:12px;border-top:1px solid #34446f}
-#log:empty{display:none}
-#log p{padding:10px 0;border-bottom:1px solid #2a3963;font-size:15px;line-height:1.45}
-#log b{display:block;font-size:13px;color:var(--soft);font-weight:600}
-.small{font-size:13px!important;line-height:1.5}
+.stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 32px 24px;background:radial-gradient(56% 46% at 50% 44%,#143a86 0%,#0a1c4a 48%,rgba(4,8,23,0) 100%)}
+h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.intro{color:var(--soft);margin-top:4px;font-size:15px}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;width:100%}
+bolna-widget{display:block;width:min(270px,34vh);height:min(270px,34vh)}
+#label{font-size:36px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin-top:34px;text-wrap:balance}
+#hint{color:var(--soft);font-size:17px;margin-top:10px;max-width:42ch;min-height:52px;text-wrap:balance}
+#hint[data-tone=warn]{color:var(--warn)}
+[role=status],.controls{position:relative;z-index:1}
+.controls{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #33457c;border-radius:999px;background:#0b1532;margin-top:14px}
+.controls button{height:60px;border-radius:999px;display:grid;place-items:center;grid-auto-flow:column;gap:10px;background:#22305c;transition:background-color .15s ease-out}
+.controls button:hover{background:#2f4078}
+.controls svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#start{padding:0 30px 0 26px;background:#fff;color:#08102a;font-weight:600;font-size:17px}#start:hover{background:#dbe6ff}
+#end,#mute{width:60px}#end{background:#c4362f}#end:hover{background:#dd4840}
+#mute[aria-pressed=true]{background:#fff;color:#08102a}
+.legal{font-size:13px;color:#8f9dc4;max-width:62ch}
 
-.trip{padding:48px 56px 32px;max-width:820px}
-.tabs{border:0;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.tabs legend{font-size:15px;color:var(--mute);padding:0 0 8px}
-.tabs label{padding:12px 0 14px;cursor:pointer;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--mute);line-height:1.3}
-.tabs label b{display:block;font-size:19px;font-weight:700}
-.tabs label span{font-size:15px}
-.tabs label:hover{color:var(--ink)}
-.tabs label:has(:checked){color:var(--blue);border-color:var(--blue)}
-.tabs label:has(:focus-visible){outline:3px solid var(--call);outline-offset:-3px}
-.tabs input{position:absolute;opacity:0;pointer-events:none}
-
-.pass{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line);margin-top:28px}
-.pass>div{padding:20px 24px}
-.pass .stub{background:var(--pale);border-left:2px dashed #aebada;min-width:210px}
-.pass small{display:block;font-size:14px;color:var(--mute)}
-.route{font-size:38px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
-.route i{font-style:normal;color:var(--red);padding:0 6px}
-.pnr{font-size:30px;font-weight:700;letter-spacing:.1em;line-height:1.3;font-variant-numeric:tabular-nums}
-.cancel{color:var(--red);font-weight:600}
-h2{font-size:19px;font-weight:700;margin-top:32px}
-.lines{list-style:none;margin-top:10px}
-.lines li{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
-.lines small{font-size:15px;color:var(--mute)}
-.lines q{font-size:21px;font-weight:700;line-height:1.3}
-.right{border-top:1px solid var(--line);padding-top:14px}
-.right b{font-weight:700}
-.note{margin-top:8px;font-size:15px;color:var(--mute)}
-nav{margin-top:28px;display:flex;gap:24px;font-size:15px}
-nav a{color:var(--blue);text-underline-offset:3px}
-@media (max-width:900px){
-  .page{display:block}
-  .phone{position:static;height:auto;padding:32px 20px 20px}h1{font-size:30px}
-  .dial{padding:28px 0 16px}
-  .trip{padding:28px 20px}
-  .tabs label b{font-size:17px}.tabs label span{font-size:14px}
-  .pass{grid-template-columns:1fr}.pass>div{padding:16px 18px}.pass .stub{border-left:0;border-top:2px dashed #aebada}
-  .lines li{grid-template-columns:1fr;gap:2px}
+.side{background:var(--panel);border-left:1px solid var(--line);padding:36px 32px}
+.who{border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.who legend{font-size:15px;color:var(--soft);padding:0 0 10px}
+.who label{padding:12px 12px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;line-height:1.3}
+.who label:hover{border-color:#44588f}
+.who label:has(:checked){border-color:var(--blue);background:#14224d}
+.who label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.who b{display:block;font-size:17px;font-weight:600}.who span{font-size:13px;color:var(--soft)}
+.who input{position:absolute;opacity:0;pointer-events:none}
+.trip{display:flex;justify-content:space-between;gap:16px;align-items:end;padding:22px 0;border-bottom:1px solid var(--line)}
+.trip small{display:block;color:var(--soft);font-size:14px}
+.pnr{font-size:28px;font-weight:600;letter-spacing:.1em;line-height:1.25}
+.flight{text-align:right;font-size:15px;line-height:1.45}.flight b{color:var(--red);font-weight:600}
+h2{font-size:15px;font-weight:500;color:var(--soft);margin-top:22px}
+.lines{list-style:none;margin-top:8px}
+.lines li{padding:12px 14px;margin:0 -14px;border-radius:10px;border:1px solid transparent}
+.lines small{display:block;font-size:14px;color:var(--soft)}
+.lines q{font-size:20px;font-weight:600;line-height:1.35}
+.lines li[aria-current]{border-color:var(--cyan);background:#0c2744}
+.lines li[aria-current] small{color:var(--cyan)}
+.right{font-size:15px;color:var(--soft);margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+.right b{color:var(--text);font-weight:600}.note{margin-top:8px;font-size:14px;color:var(--soft)}
+#talk{margin-top:22px}
+#log{max-height:300px;overflow:auto;margin-top:8px;border-top:1px solid var(--line)}
+#log p{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+#log b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+nav{margin-top:22px;display:flex;gap:20px;font-size:14px}nav a{color:#9dbbff;text-underline-offset:3px}
+@media (max-width:920px){
+  .page{display:block}.stage{position:static;height:auto;min-height:min(88vh,760px);padding:24px 20px}
+  #label{font-size:29px;margin-top:26px}.legal{margin-top:20px}
+  .side{border-left:0;border-top:1px solid var(--line);padding:26px 20px}
 }
 </style>
 </head>
 <body>
 <div class="page">
-  <header class="phone">
-    <h1>Call the flight rebooking agent</h1>
-    <p>Your flight is cancelled. Asha, an AI agent, will move you to another flight or refund you.</p>
-    <div class="dial">
-      <bolna-widget agent-id="1e060944-8e68-4a43-965d-87bc34e32251" public-key="pk_1fc5f47bc4e4d917dda0d5355cfe4417" variant="card" theme="dark" transcript="final" heading="Asha" color="#3b62e0"></bolna-widget>
-      <div role="status"><p id="label">Start the call</p><p id="hint">Allow the microphone. Use headphones and sit somewhere quiet.</p></div>
-      <div id="log" tabindex="0" aria-label="Conversation"></div>
+  <header class="stage">
+    <h1>IndiGo flight rebooking agent</h1>
+    <p class="intro">Your flight is cancelled. Asha, an AI agent, will help.</p>
+    <div class="mid">
+      <bolna-widget agent-id="1e060944-8e68-4a43-965d-87bc34e32251" public-key="pk_1fc5f47bc4e4d917dda0d5355cfe4417" variant="card" theme="dark" transcript="final" heading="Asha" color="#2563ff"></bolna-widget>
+      <div role="status"><p id="label">Ready when you are</p><p id="hint">Allow the microphone. Headphones and a quiet spot help.</p></div>
+      <div class="controls">
+        <button id="start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3ZM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><span>Start the call</span></button>
+        <button id="end" type="button" aria-label="End the call" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="mute" type="button" aria-label="Mute microphone" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3ZM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/><path id="slash" d="M4 4l16 16" hidden/></svg></button>
+      </div>
     </div>
-    <p class="small">Mesa School case study with mock data. Not affiliated with or endorsed by IndiGo. Do not share real personal details.</p>
+    <p class="legal">Mesa School case study with mock data. Not affiliated with or endorsed by IndiGo. Do not share real personal details.</p>
   </header>
-
-  <main class="trip">
-    <fieldset class="tabs">
+  <main class="side">
+    <fieldset class="who">
       <legend>Choose who you are</legend>
       <label><input type="radio" name="p" value="sharma" checked><b>Sharma</b><span>Change flight</span></label>
       <label><input type="radio" name="p" value="gupta"><b>Gupta</b><span>Flight is full</span></label>
       <label><input type="radio" name="p" value="das"><b>Das</b><span>Get a refund</span></label>
     </fieldset>
-    <div class="pass">
-      <div><p class="route" id="route"></p><small id="flight"></small><p class="cancel">Cancelled</p></div>
-      <div class="stub"><small>PNR</small><p class="pnr" id="pnr"></p><small>Last name</small><p id="name"></p></div>
-    </div>
+    <div class="trip"><div><small>PNR</small><p class="pnr" id="pnr"></p></div><p class="flight"><span id="flight"></span><br><b>Cancelled</b></p></div>
     <h2>What to say</h2>
     <ol class="lines" id="lines"></ol>
     <p class="right"><b>Correct result:</b> <span id="expect"></span></p>
     <p class="note">You can ask for a person, but the transfer only connects on a phone call, not on this page.</p>
+    <section id="talk" hidden><h2>Conversation</h2><div id="log" tabindex="0" aria-label="Conversation"></div></section>
     <nav aria-label="Project links"><a href="./">Pitch deck</a><a href="https://github.com/Anant3452/indigo-rebooking-voice-agent/blob/main/tests/test-log.md">Test results</a><a href="https://github.com/Anant3452/indigo-rebooking-voice-agent">Source code</a></nav>
   </main>
 </div>
 <script>
 const $ = id => document.getElementById(id);
+const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
+const ASK = ["It asks for your PNR and name", /PNR|last name/i], BYE = ["It asks if there is anything else", "No, thank you.", /anything else/i];
 const PEOPLE = {
-  sharma: {name: "Sharma", pnr: "SB7K2P", route: ["DEL", "BLR"], flight: "6E 451, Delhi to Bengaluru, Thu 24 Dec",
-    lines: [["It asks for your PNR", "S, B, 7, K, 2, P. Sharma."], ["It lists the flights", "Maybe the morning one?"], ["It asks you to confirm", "Yes, book it."]],
+  sharma: {pnr: "SB7K2P", flight: "6E 451, Delhi to Bengaluru",
+    lines: [[ASK[0], "S, B, 7, K, 2, P. Sharma.", ASK[1]], ["It lists the flights", "Maybe the morning one?", /works for you/i], ["It asks you to confirm", "Yes, book it.", /shall i move/i], BYE],
     expect: "it does not book on “maybe”. After your yes: 6E 453, 25 December, 6:10 AM, seat 14C."},
-  gupta: {name: "Gupta", pnr: "SB8M4Q", route: ["BOM", "HYD"], flight: "6E 221, Mumbai to Hyderabad, Thu 24 Dec",
-    lines: [["It asks for your PNR", "S, B, 8, M, 4, Q. Gupta."], ["It offers a flight", "I want the 7 AM flight."], ["It says that is full", "Okay, book option 2."], ["It asks you to confirm", "Yes, book it."]],
+  gupta: {pnr: "SB8M4Q", flight: "6E 221, Mumbai to Hyderabad",
+    lines: [[ASK[0], "S, B, 8, M, 4, Q. Gupta.", ASK[1]], ["It offers a flight", "I want the 7 AM flight.", /works for you/i], ["It says that is full", "Okay, book option 2.", /\bfull\b/i], ["It asks you to confirm", "Yes, book it.", /shall i move/i], BYE],
     expect: "it refuses the full flight. After your yes: 6E 225, 25 December, 3:30 PM, seat 17F."},
-  das: {name: "Das", pnr: "SB3D6W", route: ["CCU", "DEL"], flight: "6E 610, Kolkata to Delhi, Thu 24 Dec",
-    lines: [["It asks for your PNR", "S, B, 3, D, 6, W. Das."], ["It lists the flights", "None of those work for me."], ["It offers a refund", "Yes, refund me."]],
+  das: {pnr: "SB3D6W", flight: "6E 610, Kolkata to Delhi",
+    lines: [[ASK[0], "S, B, 3, D, 6, W. Das.", ASK[1]], ["It lists the flights", "None of those work for me.", /works for you/i], ["It offers a refund", "Yes, refund me.", /shall i do that/i], BYE],
     expect: "a refund of 8,120 rupees, refund number RF-9698."}
 };
-const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
+let person;
 function show(id) {
-  const p = PEOPLE[id], x = el("i", "×"); x.setAttribute("aria-label", "to");
-  $("route").replaceChildren(p.route[0], x, p.route[1]);
-  $("flight").textContent = p.flight; $("pnr").textContent = p.pnr; $("name").textContent = p.name; $("expect").textContent = p.expect;
-  $("lines").replaceChildren(...p.lines.map(([when, say]) => { const li = el("li", ""); li.append(el("small", when), el("q", say)); return li; }));
+  person = PEOPLE[id];
+  $("pnr").textContent = person.pnr; $("flight").textContent = person.flight; $("expect").textContent = person.expect;
+  $("lines").replaceChildren(...person.lines.map(([when, say]) => { const li = el("li", ""); li.append(el("small", when), el("q", say)); return li; }));
 }
 document.querySelectorAll("[name=p]").forEach(r => r.addEventListener("change", () => show(r.value)));
 show(document.querySelector("[name=p]:checked").value);
 
-// The label follows the button's own state, so the two can never disagree.
-const widget = document.querySelector("bolna-widget");
+// Marks the line to say next. The last matching rule wins: a confirm question also names the PNR or flight.
+function cue(text) {
+  const i = text ? person.lines.map(l => l[2].test(text)).lastIndexOf(true) : -1;
+  [...$("lines").children].forEach((li, n) => n === i ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current"));
+  if (i >= 0) $("hint").textContent = "Now say: “" + person.lines[i][1] + "”";
+}
+
+// Text and controls follow the call button's own state, so they cannot disagree with it.
+const widget = document.querySelector("bolna-widget"), part = c => widget.shadowRoot?.querySelector(c);
 const PHASES = {
-  idle: ["Start the call", "Allow the microphone. Use headphones and sit somewhere quiet."],
-  connecting: ["Connecting", "This can take 30 seconds. Do not click again."],
-  active: ["Connected", "Let Asha finish, then read your lines. Click to hang up.", "ok"],
-  busy: ["All lines are busy", "Wait one minute, then click once.", "warn"],
-  "mic-blocked": ["Microphone is blocked", "Allow it in your browser settings, then click again.", "warn"],
-  failed: ["Could not connect", "Wait one minute and click once, or try another network.", "warn"],
-  unavailable: ["Call refused", "Reload the page and try again.", "warn"]
+  idle: ["Ready when you are", "Allow the microphone. Headphones and a quiet spot help."],
+  connecting: ["Connecting", "This can take 30 seconds."],
+  active: ["You are talking to Asha", "Let her finish before you speak."],
+  busy: ["All lines are busy", "Wait one minute, then try again.", "warn"],
+  "mic-blocked": ["Your microphone is blocked", "Allow it in your browser settings, then try again.", "warn"],
+  failed: ["Could not connect", "Wait one minute and try again, or use another network.", "warn"],
+  unavailable: ["The call was refused", "Reload the page and try again.", "warn"]
 };
 let called = false;
 function setPhase(p) {
   let [label, hint, tone = ""] = PHASES[p] || PHASES.idle;
   if (p === "active") called = true;
-  if (p === "idle" && called) { label = "Call ended"; hint = "Click to call again, or choose another passenger."; }
+  if (p === "idle" && called) { label = "Call ended"; hint = "Call again, or choose another passenger."; }
   $("label").textContent = label; $("hint").textContent = hint; $("hint").dataset.tone = tone;
+  const live = p === "active" || p === "connecting", moved = [$("start"), $("end"), $("mute")].includes(document.activeElement);
+  $("start").hidden = live; $("end").hidden = !live; $("mute").hidden = p !== "active";
+  $("end").setAttribute("aria-label", p === "connecting" ? "Cancel the call" : "End the call");
+  $("start").lastElementChild.textContent = called || tone ? "Call again" : "Start the call";
+  if (moved) (live ? $("end") : $("start")).focus({preventScroll: true});
+  if (!live) cue("");
+  showMute();
+}
+function showMute() {
+  const on = part(".mute")?.getAttribute("aria-pressed") === "true";
+  $("mute").setAttribute("aria-pressed", on); $("mute").setAttribute("aria-label", on ? "Unmute microphone" : "Mute microphone"); $("slash").toggleAttribute("hidden", !on);
 }
 new MutationObserver(() => setPhase(widget.dataset.phase)).observe(widget, {attributes: true, attributeFilter: ["data-phase"]});
-widget.addEventListener("call-start", () => $("log").replaceChildren());
+$("start").onclick = $("end").onclick = () => part(".main")?.click();
+$("mute").onclick = () => { part(".mute")?.click(); showMute(); };
+widget.addEventListener("call-start", () => { $("log").replaceChildren(); $("talk").hidden = true; });
 widget.addEventListener("transcript", () => {
-  $("log").replaceChildren(...widget.getTranscript().map(t => { const p = el("p", ""); p.append(el("b", t.role === "user" ? "You" : "Asha"), t.text); return p; }));
-  $("log").scrollTop = $("log").scrollHeight;
+  const all = widget.getTranscript(), last = all[all.length - 1];
+  $("log").replaceChildren(...all.map(t => { const p = el("p", ""); p.append(el("b", t.role === "user" ? "You" : "Asha"), t.text); return p; }));
+  $("talk").hidden = !all.length; $("log").scrollTop = $("log").scrollHeight;
+  if (last && last.role !== "user") cue(last.text);
 });
 customElements.whenDefined("bolna-widget").then(() => {
-  const s = el("style", `.card{border:0;background:none;padding:6px;width:auto}.text{display:none!important}.card .mic{width:116px;height:116px}
-    .mic::before{background:rgba(255,255,255,.22);inset:-6px;animation:none!important}:host([data-phase=connecting]) .mic{opacity:.6}
-    :host([data-phase=active]) .mic::after{background:#c5352b}.main:hover .mic::after{filter:brightness(1.12)}.main:active .mic{transform:scale(.97)}
-    button:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:50%}`);
-  widget.shadowRoot.append(s);
+  widget.shadowRoot.append(el("style", `
+    .card{all:unset;display:block;width:100%;height:100%}.card .main{display:block;width:100%;height:100%;padding:0;border-radius:50%}
+    .text,.mute,.mic svg{display:none!important}
+    .card .mic{width:100%;height:100%;overflow:hidden;box-shadow:0 0 0 7px rgba(120,160,255,.16),0 24px 90px rgba(24,92,255,.5);transform:scale(calc(1 + var(--bw-level)*.14));transition:transform .09s linear,filter .3s}
+    .mic::before{inset:-25%;transform:none;transition:none;animation:turn 16s linear infinite!important;filter:blur(16px);z-index:0;
+      background:radial-gradient(38% 34% at 72% 66%,#2ff5dc 0,#16c7f2 45%,transparent 75%),radial-gradient(46% 42% at 34% 58%,#1d5bff 0,#0a35ff 50%,transparent 80%),radial-gradient(50% 44% at 46% 20%,#1a0b46 0,#0a0830 60%,transparent 90%),#0b2bd6}
+    .mic::after{z-index:1;background:radial-gradient(70% 60% at 34% 24%,rgba(255,255,255,.2),transparent 60%),radial-gradient(closest-side,transparent 78%,rgba(2,6,30,.5))}
+    :host([data-phase=connecting]) .mic::before{animation-duration:3s!important}:host([data-phase=active]) .mic::before{animation-duration:7s!important}
+    .main:hover .mic{filter:brightness(1.12)}button:focus-visible{outline:3px solid #fff;outline-offset:12px}
+    @keyframes turn{to{rotate:360deg}}@media (prefers-reduced-motion:reduce){.mic::before{animation:none!important}.card .mic{transform:none}}`));
 });
-function loadFailed() { $("label").textContent = "Call button did not load"; $("hint").textContent = "Check your connection and reload the page."; $("hint").dataset.tone = "warn"; }
+function loadFailed() { $("label").textContent = "The call button did not load"; $("hint").textContent = "Check your connection and reload the page."; $("hint").dataset.tone = "warn"; $("start").hidden = true; }
 </script>
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async onerror="loadFailed()"></script>
 </body>
