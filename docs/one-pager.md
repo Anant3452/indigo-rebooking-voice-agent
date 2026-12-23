@@ -17,6 +17,6 @@
 **Known limits.**
 - The sandbox accepted two rebookings on the same PNR when called directly. Only the agent's rules prevent double actions. A production API needs an idempotency key and a booking-state check.
 - The two-attempt verification limit is also a prompt rule. Production should enforce it on the server.
-- Transfer works on phone calls only, not on the web-call link.
+- Bolna cannot transfer a web call. The agent asks for the transfer correctly, but it has not yet been tested on a phone call.
 - The IndiGo pack has no notify endpoint, so no Telegram or email confirmation is sent.
 - English only.
