@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IndiGo flight rebooking voice agent: pitch</title>
+<style>
+:root{--ink:#14213d;--mute:#56607a;--line:#d5dbe8;--blue:#1f3fa8;--pale:#eef2fb;--amber:#a85a00;--ok:#16704a}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe4ee;color:var(--ink);font:400 20px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif}
+section{width:1280px;min-height:720px;margin:24px auto;background:#fff;padding:60px 72px 52px;position:relative;display:flex;flex-direction:column}
+h1{font-size:60px;line-height:1.08;margin:0 0 20px;letter-spacing:-.02em;max-width:17ch}
+h2{font-size:38px;line-height:1.16;margin:0 0 28px;letter-spacing:-.015em;max-width:30ch}
+h3{font-size:21px;margin:0 0 6px}p{margin:0 0 12px}a{color:var(--blue)}
+.src{margin-top:auto;padding-top:18px;font-size:14px;color:var(--mute)}
+.n{position:absolute;right:72px;bottom:24px;font-size:14px;color:var(--mute)}
+.cols{display:grid;gap:36px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.big{font-size:50px;font-weight:700;line-height:1.05;color:var(--blue);letter-spacing:-.02em}
+.est{color:var(--amber);font-size:15px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:18px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:15px;color:var(--mute);font-weight:600}
+.box{background:var(--pale);border-radius:6px;padding:20px 22px}
+.dark{background:var(--blue);color:#fff}.dark .src,.dark .n{color:#cbd6f7}
+.ok{color:var(--ok);font-weight:700}.todo{color:var(--amber);font-weight:700}
+ul{margin:0;padding-left:22px}li{margin-bottom:8px}
+svg text{font-family:inherit;font-size:17px;fill:var(--ink)}
+.cta{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:16px 26px;border-radius:6px;font-size:22px}
+@media screen and (max-width:1300px){section{width:auto;min-height:0;margin:12px;padding:36px 28px 56px}.c2,.c3,.c4{grid-template-columns:1fr}h1{font-size:42px}h2{font-size:30px}.scroll{overflow-x:auto}.n{right:28px}}
+@media print{@page{size:1280px 720px;margin:0}body{background:#fff}section{margin:0;break-after:page}}
+</style></head><body>
+
+<section class="dark"><div style="margin:auto 0">
+<h1>When a flight is cancelled, we call the passenger first</h1>
+<p style="font-size:26px;max-width:36ch">A voice agent for IndiGo that rebooks or refunds in one call.</p></div>
+<p style="font-size:21px;margin:0">Anant Jain, Section [A or B]<br>Pitch to the Head of Customer Support</p>
+<p class="src">Case study for Mesa School. Mock API and data. Not affiliated with or endorsed by IndiGo.</p></section>
+
+<section><h2>One cancelled flight leaves about 90 bookings needing a new plan at once</h2>
+<div class="cols c3">
+<div><div class="big">951</div><p>IndiGo flights cancelled in November 2025 [1]</p></div>
+<div><div class="big">9.82 lakh</div><p>passengers hit by IndiGo cancellations in December 2025, a crisis month [2]</p></div>
+<div><div class="big">₹53 lakh</div><p>monthly cost of human calls at November's level <span class="est">estimate</span></p></div></div>
+<div class="cols c2" style="margin-top:34px"><div><h3>Who calls</h3><p>Stressed passengers, often with family or already on the way to the airport. They want a new flight or their money.</p></div>
+<div><h3>Why it hurts</h3><p>Everyone on the flight needs help in the same hour, so queues grow just when passengers can least afford to wait.</p></div></div>
+<p class="src">[1] <a href="https://www.businesstoday.in/amp/latest/corporate/story/indigo-flight-chaos-dgca-doubles-carriers-curtailment-to-10-from-5-after-951-cancellations-in-november-505891-2025-12-09">Business Today, 9 Dec 2025</a>. [2] <a href="https://www.etvbharat.com/en/bharat/indigo-flight-cancellations-impacted-over-9-lakh-passengers-in-december-says-dgca-data-enn26020406427">ETV Bharat, DGCA data</a>. 90 bookings = 158 passengers ÷ 1.7 per booking, both estimates.</p><span class="n">2</span></section>
+
+<section><h2>Every passenger needs the same short conversation, right now</h2>
+<div class="cols c2"><div><table><tr><th>What a human does today</th><th>The agent</th></tr>
+<tr><td>Checks PNR and last name</td><td>Yes</td></tr><tr><td>Explains the cancellation</td><td>Yes</td></tr><tr><td>Finds flights with free seats</td><td>Yes</td></tr><tr><td>Rebooks, or raises a full refund</td><td>Yes, after a clear yes</td></tr><tr><td>Compensation, complaints, special needs</td><td>Passes to a human</td></tr></table></div>
+<div><h3>Why voice</h3><p>A passenger on the move can talk when they cannot fill in a form. They can ask, change their mind and decide in one go.</p>
+<h3 style="margin-top:22px">Why now</h3><p>DGCA rules give the passenger a choice of an acceptable alternate flight or a refund. With under 24 hours' notice, compensation can also be due [1]. Calling early matters.</p>
+<h3 style="margin-top:22px">Why outbound</h3><p>We reach passengers before they join the queue or leave for the airport.</p></div></div>
+<p class="src">[1] <a href="https://blog.wego.com/dgca-passenger-rights/">Wego summary of DGCA passenger rights, 2026</a>. Exceptions apply.</p><span class="n">3</span></section>
+
+<section><h2>Try it: call the agent from your browser</h2>
+<div class="cols c2"><div><p><a class="cta" href="call.html">Start a web call</a></p><p style="margin-top:22px">Use these test details:</p>
+<table><tr><th>PNR</th><th>Last name</th><th>What to try</th></tr><tr><td>SB7K2P</td><td>Sharma</td><td>Take option 1</td></tr><tr><td>SB8M4Q</td><td>Gupta</td><td>Ask for the 7 AM flight</td></tr><tr><td>SB3D6W</td><td>Das</td><td>Say no to both, take the refund</td></tr></table></div>
+<div class="box"><h3>60-second recording</h3><p class="todo">To be added after the first full voice call.</p><!-- <audio controls src="demo.mp3"></audio> -->
+<p>Transfer to a human works on phone calls. In the browser the agent says it cannot connect you.</p></div></div><span class="n">4</span></section>
+
+<section><h2>Nothing is shared before verification. Nothing is changed before a yes.</h2>
+<div class="scroll"><svg viewBox="0 26 1136 398" width="1136" style="display:block" role="img" aria-label="Call flow: introduce, verify, explain, offer flights, clear yes, rebook, read back; with branches for no match, full flight and declining all flights">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#56607a"/></marker></defs>
+<g fill="#eef2fb" stroke="#1f3fa8" stroke-width="1.5"><rect x="2" y="30" width="140" height="80" rx="6"/><rect x="200" y="30" width="140" height="80" rx="6"/><rect x="398" y="30" width="140" height="80" rx="6"/><rect x="596" y="30" width="140" height="80" rx="6"/><rect x="794" y="30" width="140" height="80" rx="6"/><rect x="992" y="30" width="140" height="80" rx="6"/></g>
+<g text-anchor="middle"><text x="72" y="64">Say who</text><text x="72" y="88">and why</text><text x="270" y="64">Verify PNR</text><text x="270" y="88">+ last name</text><text x="468" y="64">Explain the</text><text x="468" y="88">cancellation</text><text x="666" y="64">Offer flights</text><text x="666" y="88">with seats</text><text x="864" y="64">Read back,</text><text x="864" y="88">clear yes</text><text x="1062" y="64">Rebook, read</text><text x="1062" y="88">flight + seat</text></g>
+<g stroke="#56607a" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M142 70H198"/><path d="M340 70H396"/><path d="M538 70H594"/><path d="M736 70H792"/><path d="M934 70H990"/><path d="M270 110V198"/><path d="M270 290V338"/><path d="M620 110V198"/><path d="M620 290V338"/><path d="M864 110V198"/><path d="M980 244H1062V112"/></g>
+<g fill="#fff" stroke="#a85a00" stroke-width="1.5"><rect x="160" y="200" width="220" height="90" rx="6"/><rect x="510" y="200" width="220" height="90" rx="6"/><rect x="760" y="200" width="220" height="90" rx="6"/></g>
+<g fill="#eef2fb" stroke="#56607a" stroke-width="1.5"><rect x="160" y="340" width="220" height="80" rx="6"/><rect x="510" y="340" width="220" height="80" rx="6"/></g>
+<g text-anchor="middle"><text x="270" y="238" font-weight="700">1. No match</text><text x="270" y="264">Spell both, one retry</text><text x="270" y="374">Second failure:</text><text x="270" y="398">transfer to a human</text><text x="620" y="238" font-weight="700">2. Says no to all</text><text x="620" y="264">Offer refund, clear yes</text><text x="620" y="374">Refund, read amount</text><text x="620" y="398">and refund number</text><text x="870" y="238" font-weight="700">3. Flight is full</text><text x="870" y="264">Offer the rest, new yes</text></g></svg></div>
+<p class="src" style="font-size:18px">At any point, "let me talk to a person" goes straight to a transfer with no further tool calls.</p><span class="n">5</span></section>
+
+<section><h2>Built for Indian voices, with a backup for every provider</h2>
+<table><tr><th>Part</th><th>Choice</th><th>Why</th><th>Backup</th></tr>
+<tr><td>Speech to text</td><td>Sarvam saaras:v4</td><td>Trained on Indian accents; takes keywords such as PNR</td><td>Deepgram nova-3</td></tr>
+<tr><td>LLM</td><td>GPT-4.1 mini</td><td>Small, for quick replies and tool calls</td><td>Same model on Azure</td></tr>
+<tr><td>Text to speech</td><td>Sarvam bulbul:v3</td><td>Indian English voice</td><td>ElevenLabs</td></tr>
+<tr><td>Tools</td><td>get_booking, get_alternative_flights, rebook_flight, refund_booking</td><td>Each has a filler line, so there is no dead air</td><td>Failure line, then a human</td></tr>
+<tr><td>Handoff</td><td>Bolna Transfer Call</td><td>On request, or after two failed verifications</td><td>Says it could not connect</td></tr></table>
+<p style="margin-top:24px">Everything runs on Bolna. The API is the Mesa sandbox, which stands in for IndiGo's booking system.</p><span class="n">6</span></section>
+
+<section><h2>Proof: the tool layer passes. Voice tests come next.</h2>
+<div class="cols c2"><div><table><tr><th>Check</th><th>Result</th></tr>
+<tr><td>API contract tests</td><td class="ok">13 of 13 pass</td></tr>
+<tr><td>Agent tests (22 in the eval set)</td><td class="todo">Not yet run</td></tr>
+<tr><td>Reply delay, median</td><td><span class="todo">Target under 1.5 s</span>, not yet measured</td></tr>
+<tr><td>Reply delay, worst</td><td><span class="todo">Target under 3 s</span>, not yet measured</td></tr>
+<tr><td>Sandbox API reply</td><td>0.15 to 0.33 s, called directly</td></tr></table></div>
+<div class="box"><h3>What the 22 tests cover</h3><ul><li>Rebook, refund and changed minds</li><li>Wrong name, unknown PNR, two failures</li><li>Full flight, "maybe", wanting both</li><li>API error and slow reply</li><li>Prompt injection and fishing for data</li><li>Interruptions and a noisy room</li></ul></div></div>
+<p class="src">Test cases and every result, including failures, are in the project repository.</p><span class="n">7</span></section>
+
+<section><h2>₹19 a call instead of ₹100, and it breaks even at 32%</h2>
+<div class="cols c4"><div><div class="big">₹19</div><p>AI call: 3.5 min at $0.06 [1] <span class="est">estimate</span></p></div><div><div class="big">₹100</div><p>Human call: 4 min at ₹25 [2] <span class="est">estimate</span></p></div><div><div class="big">₹20 lakh</div><p>saved a month <span class="est">estimate</span></p></div><div><div class="big">3 weeks</div><p>to pay back ₹15 lakh of setup <span class="est">estimate</span></p></div></div>
+<table style="margin-top:22px"><tr><th>Per month, at 951 cancellations</th><th>Today</th><th>With the agent</th></tr>
+<tr><td>AI calls to all 88,387 bookings</td><td>none</td><td>₹17.1 lakh</td></tr><tr><td>Human calls (53,032 today; 30% still need one)</td><td>₹53.0 lakh</td><td>₹15.9 lakh</td></tr><tr><td><b>Total</b></td><td><b>₹53.0 lakh</b></td><td><b>₹33.0 lakh</b></td></tr></table>
+<p style="margin-top:18px">If only half the calls finish without a human, we still save ₹9.4 lakh. Below 32%, the agent costs more than it saves.</p>
+<p class="src">[1] <a href="https://www.bolna.ai/docs/pricing/call-pricing">Bolna Standard rate</a>, India telephony included, ₹92 per dollar. [2] <a href="https://edesy.in/blog/ai-vs-human-call-center-cost-comparison-india-2026">Edesy</a>, low end; a voice AI vendor, so indicative. Other inputs are estimates: 158 passengers a flight, 1.7 per booking, 60% phone in, 70% finish without a human.</p><span class="n">8</span></section>
+
+<section><h2>Three things could go wrong. Here is what stops each one.</h2>
+<table><tr><th style="width:27%">Risk</th><th>What the agent does</th><th style="width:31%">What production should add</th></tr>
+<tr><td><b>It acts without consent</b>, or both rebooks and refunds</td><td>Reads the exact action back and waits for a clear yes. "Maybe" is not a yes. One action per call, never retried.</td><td>A server-side lock. The sandbox accepted two rebookings on one PNR, so today only the agent's rules prevent it.</td></tr>
+<tr><td><b>It leaks booking details</b> to the wrong person</td><td>Shares nothing until PNR and last name match. Never says which was wrong. Two failures, then a human.</td><td>An attempt limit on the server, and a one-time code</td></tr>
+<tr><td><b>It invents a flight or a promise</b></td><td>Speaks only from the API reply. Sends compensation questions to a human. Says so when a system fails.</td><td>Weekly review of sampled calls</td></tr></table>
+<p style="margin-top:22px"><b>Limits today:</b> English only, and no Telegram or email confirmation because the sandbox has no endpoint for it.</p><span class="n">9</span></section>
+
+<section class="dark"><h2>Give us one route for four weeks</h2>
+<div class="cols c4"><div><h3>Week 1</h3><p>Connect the booking API. Staff play passengers.</p></div><div><h3>Week 2</h3><p>10% of cancelled bookings on one route. Every call reviewed.</p></div><div><h3>Week 3</h3><p>50% of the route. The rest go to humans, for comparison.</p></div><div><h3>Week 4</h3><p>All cancellations on the route. Decide.</p></div></div>
+<div style="margin-top:36px"><p style="font-size:26px;max-width:46ch"><b>The number that decides:</b> the share of calls that end in a confirmed rebooking or refund without a human.</p>
+<div class="cols c2" style="margin-top:20px"><div><h3>Go</h3><p>60% or more, and zero actions without a clear yes.</p></div><div><h3>No-go</h3><p>Under 60%, or a single action without a yes.</p></div></div></div>
+<p style="margin-top:24px;font-size:22px"><b>Our ask:</b> one route, access to a test booking API, and one support lead for four weeks.</p><span class="n">10</span></section>
+</body></html>
